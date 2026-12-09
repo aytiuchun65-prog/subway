@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SUBWAY 3D: METRO RUSH — 3D Yugurish Oʻyini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gameViewport" class="game-viewport"></div>
+
+  <!-- Tezlik chiziqlari (Speed lines) -->
+  <div id="speedLines" class="speed-lines" aria-hidden="true"></div>
+
+  <!-- Yuqori HUD -->
+  <header class="hud-top">
+    <div class="hud-left">
+      <div class="logo-chip">3D</div>
+      <div>
+        <div class="game-title">SUBWAY 3D: METRO RUSH</div>
+        <div class="sub-status" id="speedReadout">Tezlik: 1.0x</div>
+      </div>
+    </div>
+
+    <div class="hud-center">
+      <div class="pill score-pill">
+        <span>BALL</span>
+        <strong id="scoreDisplay">0</strong>
+      </div>
+      <div class="pill coins-pill">
+        <span>TANGA</span>
+        <strong id="coinsDisplay">0</strong>
+      </div>
+      <div class="pill best-pill">
+        <span>REKORD</span>
+        <strong id="bestDisplay">0</strong>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="hoverboardBtn" class="hud-btn board-btn" type="button" title="Hoverboard (H / Enter)">
+        🛹 Board <span id="boardCount">3</span>
+      </button>
+      <button id="soundBtn" class="hud-btn" type="button" title="Ovoz">🔊</button>
+      <button id="pauseBtn" class="hud-btn" type="button" title="Pauza (P / Esc)">⏸</button>
+    </div>
+  </header>
+
+  <!-- Faol power-up indikatori -->
+  <div id="activePowerupBanner" class="powerup-banner hidden">
+    <span id="powerupLabel">JETPACK</span>
+    <div class="powerup-bar-wrap">
+      <div id="powerupBarFill" class="powerup-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Boshlash / Pauza / Game Over oynasi -->
+  <div id="overlayScreen" class="overlay-screen">
+    <div class="overlay-card">
+      <span class="tag">3D ANIMATSIYA · ENDLESS RUNNER</span>
+      <h1 id="overlayTitle">SUBWAY 3D: METRO RUSH</h1>
+      <p id="overlayText">Poyezdlar va toʻsiqlardan qochib, tangalar yigʻing, rampalar orqali poyezd tomiga chiqing va inspektor + kuchukdan uzoqlashing!</p>
+
+      <div class="controls-box">
+        <div><strong>← / → yoki A / D:</strong> Chap / Oʻng yoʻlak</div>
+        <div><strong>↑ / W / Space:</strong> Sakrash</div>
+        <div><strong>↓ / S:</strong> Pastdan sirpanish (Slide)</div>
+        <div><strong>H / Enter / Ikki marta bosish:</strong> Neon Hoverboard (himoya)</div>
+      </div>
+
+      <button id="playBtn" class="play-btn" type="button">Yugurishni boshlash</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
